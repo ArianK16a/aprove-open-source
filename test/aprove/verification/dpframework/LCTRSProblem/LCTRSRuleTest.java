@@ -95,4 +95,25 @@ public class LCTRSRuleTest {
         assertEquals(2, new LinkedHashSet<>(List.of(restricted, unrestricted)).size());
     }
 
+    @Test
+    public void exportShowsLogicalVariablesThatAreNotInTheGuard() throws Exception {
+        final LCTRSProblem problem = LctrsTesting.parse("""
+            (format LCTRS)
+            (theory Ints)
+            (fun f (-> Int Int))
+            (fun a Int)
+            (rule (f x) a)
+            """);
+        final LCTRSRule unrestricted = problem.getRules().iterator().next();
+        final LCTRSRule restricted = new LCTRSRule(
+            unrestricted.left(),
+            unrestricted.right(),
+            unrestricted.guard(),
+            unrestricted.variableSorts(),
+            unrestricted.left().getVariables());
+        final PLAIN_Util plain = new PLAIN_Util();
+        assertEquals("f(x) -> a", unrestricted.export(plain, problem.getSignature()));
+        assertEquals("f(x) -> a [x = x]", restricted.export(plain, problem.getSignature()));
+    }
+
 }
