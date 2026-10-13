@@ -1090,6 +1090,7 @@ declare IDPMCNP = aprove.verification.dpframework.IDPProblem.Processors.IDPMCNPP
     defaults [DropBooleanSymbols = True, DropContextSensitiveSymbols = True]
 
 declare LCTRSInnermostSwitch = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSInnermostSwitchProcessor
+declare LCTRSToITRS = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSToITRSProcessor
 
 declare ITRSConstantFolding = aprove.verification.dpframework.IDPProblem.Processors.ITRSConstantFoldingProcessor
 declare ITRSToIDP = aprove.verification.dpframework.IDPProblem.Processors.ITRStoIDPProcessor
