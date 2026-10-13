@@ -90,4 +90,25 @@ public class LogicalVariablesTest {
         assertFalse(LctrsTesting.isSuccess(LctrsTesting.process(processor, unrestricted)));
     }
 
+    @Test
+    public void itrsConversionOfAVanishedLogicalVariable() throws Exception {
+        CliOverrides.set(null, "innermost", null);
+        final LCTRSProblem lctrs = LctrsTesting.parse(LogicalVariablesTest.IGNORED_ARGUMENT);
+        final Result result = LctrsTesting.process(new LCTRSToITRSProcessor(), lctrs);
+        assertTrue(LctrsTesting.isSuccess(result));
+        assertEquals(YNMImplication.SOUND, LctrsTesting.implication(result));
+    }
+
+    @Test
+    public void itrsConversionRefusesFreshVariables() throws Exception {
+        CliOverrides.set(null, "innermost", null);
+        final LCTRSProblem lctrs = LctrsTesting.parse("""
+            (format LCTRS)
+            (theory Ints)
+            (fun f (-> Int Int))
+            (rule (f x) (f y) :guard (> x y))
+            """);
+        assertFalse(LctrsTesting.isSuccess(LctrsTesting.process(new LCTRSToITRSProcessor(), lctrs)));
+    }
+
 }

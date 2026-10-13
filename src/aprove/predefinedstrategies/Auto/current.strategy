@@ -988,6 +988,14 @@ csrqtrs = Repeat(0,*,
 
 
 # =============================================== #
+# ==================== LCTRS ==================== #
+# =============================================== #
+
+# logically constrained TRSs over the integers are analyzed as ITRSs, which needs innermost rewriting
+lctrs = Maybe(LCTRSInnermostSwitch):LCTRSToITRS:RunDefaultStrategyForObligation
+
+
+# =============================================== #
 # ==================== ITRS  ==================== #
 # =============================================== #
 
