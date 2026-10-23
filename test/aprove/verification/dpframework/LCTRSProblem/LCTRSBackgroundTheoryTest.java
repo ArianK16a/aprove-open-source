@@ -8,6 +8,7 @@ import java.util.*;
 import org.junit.*;
 
 import aprove.verification.dpframework.LCTRSProblem.LCTRSTheoryOp.*;
+import aprove.verification.dpframework.LCTRSProblem.Processors.*;
 import aprove.verification.oldframework.BasicStructures.*;
 
 /**
@@ -101,6 +102,22 @@ public class LCTRSBackgroundTheoryTest {
             Map.of(
                 FunctionSymbol.create("+@Int", 2),
                 new LCTRSSortDeclaration(List.of(LCTRSSort.INT, LCTRSSort.INT), LCTRSSort.INT)));
+    }
+
+    @Test
+    public void divisibleInGuardsSurvivesTheDependencyPairs() throws Exception {
+        final LCTRSProblem lctrs = LctrsTesting.parse("""
+            (format LCTRS)
+            (theory Ints)
+            (define-fun even ((z Int)) Bool ((_ divisible 2) z))
+            (fun f (-> Int Int))
+            (rule (f x) (f (- x 2)) :guard (and (> x 0) (even x)))
+            """);
+        final LCTRSTheoryOp divisible = LCTRSTheoryOp.divisible(BigInteger.TWO);
+        assertEquals(divisible, lctrs.getSignature().getTheoryOp(divisible.symbol()));
+        final LCTRSDPProblem dp = (LCTRSDPProblem) LctrsTesting.obligations(
+            LctrsTesting.process(new LCTRSDependencyPairsProcessor(), lctrs)).get(0);
+        assertEquals(divisible, dp.getSignature().getTheoryOp(divisible.symbol()));
     }
 
     @Test

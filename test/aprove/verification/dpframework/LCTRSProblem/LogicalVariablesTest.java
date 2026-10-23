@@ -66,6 +66,15 @@ public class LogicalVariablesTest {
         assertEquals(Set.of("x", "y"), LctrsTesting.names(rule.logicalVariables()));
     }
 
+    @Test
+    public void dependencyPairsKeepLogicalVariables() throws Exception {
+        final LCTRSProblem lctrs = LctrsTesting.parse(LogicalVariablesTest.IGNORED_ARGUMENT);
+        final Result result = LctrsTesting.process(new LCTRSDependencyPairsProcessor(), lctrs);
+        final LCTRSDPProblem dp = (LCTRSDPProblem) LctrsTesting.obligations(result).get(0);
+        assertEquals(1, dp.getP().size());
+        assertEquals(Set.of("x"), LctrsTesting.names(dp.getP().iterator().next().logicalVariables()));
+    }
+
     /**
      * <code>f(x) -> 0 [ok(x)]</code> and <code>f(a) -> 1</code> do not overlap, since x is instantiated by
      * values only. Without the restriction, they would.

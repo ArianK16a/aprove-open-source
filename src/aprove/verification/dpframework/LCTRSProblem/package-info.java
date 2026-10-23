@@ -20,5 +20,10 @@
  * ({@link aprove.verification.dpframework.LCTRSProblem.LCTRSBackgroundTheory}), which provides the theory sorts, the
  * values and the operations of SMT-LIB. Terms are ordinary <code>TRSTerm</code>s; the signature tells which
  * function symbols are values or operations.</p>
+ *
+ * <p><b>Not in the default strategy:</b>
+ * {@link aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSDependencyPairsProcessor} computes
+ * dependency pairs directly on the LCTRS, as an
+ * {@link aprove.verification.dpframework.LCTRSProblem.LCTRSDPProblem}.</p>
  */
 package aprove.verification.dpframework.LCTRSProblem;
