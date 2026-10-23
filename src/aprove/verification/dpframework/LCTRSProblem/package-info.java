@@ -24,6 +24,8 @@
  * <p><b>Not in the default strategy:</b>
  * {@link aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSDependencyPairsProcessor} computes
  * dependency pairs directly on the LCTRS, as an
- * {@link aprove.verification.dpframework.LCTRSProblem.LCTRSDPProblem}.</p>
+ * {@link aprove.verification.dpframework.LCTRSProblem.LCTRSDPProblem}.
+ * {@link aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSDependencyGraphProcessor} splits such a
+ * problem into the strongly connected components of its dependency graph.</p>
  */
 package aprove.verification.dpframework.LCTRSProblem;
