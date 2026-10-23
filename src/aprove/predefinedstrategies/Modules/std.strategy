@@ -1091,6 +1091,7 @@ declare IDPMCNP = aprove.verification.dpframework.IDPProblem.Processors.IDPMCNPP
 
 declare LCTRSInnermostSwitch = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSInnermostSwitchProcessor
 declare LCTRSToITRS = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSToITRSProcessor
+declare LCTRSDependencyGraph = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSDependencyGraphProcessor
 declare LCTRSDependencyPairs = aprove.verification.dpframework.LCTRSProblem.Processors.LCTRSDependencyPairsProcessor
 
 declare ITRSConstantFolding = aprove.verification.dpframework.IDPProblem.Processors.ITRSConstantFoldingProcessor

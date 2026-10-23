@@ -994,6 +994,9 @@ csrqtrs = Repeat(0,*,
 # logically constrained TRSs over the integers are analyzed as ITRSs, which needs innermost rewriting
 lctrs = Maybe(LCTRSInnermostSwitch):LCTRSToITRS:RunDefaultStrategyForObligation
 
+# dependency pair problems of LCTRSs, which the strategy lctrs does not create yet
+lctrsdp = Maybe(LCTRSDependencyGraph)
+
 
 # =============================================== #
 # ==================== ITRS  ==================== #
