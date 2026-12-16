@@ -20,7 +20,7 @@ public class PfNeq extends BinaryIntRelation {
 
     @Override
     protected Boolean intBoolEvaluate(BigInteger val1, BigInteger val2) {
-        return val1.compareTo(val2) > 0;
+        return val1.compareTo(val2) != 0;
     }
 
     @Override
