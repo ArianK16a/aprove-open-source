@@ -8,6 +8,7 @@ import org.junit.*;
 
 import aprove.input.Programs.ariTrs.*;
 import aprove.verification.dpframework.*;
+import aprove.verification.dpframework.LCTRSProblem.Processors.*;
 import aprove.verification.oldframework.Logic.*;
 
 /**
@@ -63,6 +64,30 @@ public class LogicalVariablesTest {
             """).getRules().iterator().next();
         assertEquals(Set.of("y"), LctrsTesting.names(rule.guard().getVariables()));
         assertEquals(Set.of("x", "y"), LctrsTesting.names(rule.logicalVariables()));
+    }
+
+    /**
+     * <code>f(x) -> 0 [ok(x)]</code> and <code>f(a) -> 1</code> do not overlap, since x is instantiated by
+     * values only. Without the restriction, they would.
+     */
+    @Test
+    public void innermostSwitchRespectsLogicalVariables() throws Exception {
+        final String rules = """
+            (format LCTRS)
+            (theory Ints)
+            (define-fun ok ((z Int)) Bool true)
+            (fun f (-> Int Int))
+            (fun a Int)
+            (fun dup (-> Int Int))
+            (rule (dup y) (+ y y))
+            (rule (f a) 1)
+            """;
+        final LCTRSInnermostSwitchProcessor processor =
+            new LCTRSInnermostSwitchProcessor(new LCTRSInnermostSwitchProcessor.Arguments());
+        final LCTRSProblem restricted = LctrsTesting.parse(rules + "(rule (f x) 0 :guard (ok x))\n");
+        assertTrue(LctrsTesting.isSuccess(LctrsTesting.process(processor, restricted)));
+        final LCTRSProblem unrestricted = LctrsTesting.parse(rules + "(rule (f x) 0)\n");
+        assertFalse(LctrsTesting.isSuccess(LctrsTesting.process(processor, unrestricted)));
     }
 
 }
