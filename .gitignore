@@ -1,5 +1,6 @@
 /buildEcl
 /build
+/build-test
 /gen/**
 !/gen/.gitkeep
 /dist

@@ -48,7 +48,7 @@
 	<!-- run this to cleanly regenerate the grammars, for example after switching a branch -->
 	<target name="regenerateGrammars" depends="cleanGrammars,generateGrammars" />
 
-	<target name="cleanAll" depends="cleanBuild,cleanGenerated,cleanDist" />
+	<target name="cleanAll" depends="cleanBuild,cleanGenerated,cleanDist,cleanTests" />
 
 	<!-- ===================================== alternative main classes -->
 
@@ -102,6 +102,47 @@
 	<target name="init">
 		<tstamp />
 		<mkdir dir="${build}" />
+	</target>
+
+	<!-- ===================================== tests -->
+
+	<!-- the tests are compiled into their own directory, since dist packages all of ${build} -->
+	<property name="test" value="test" />
+	<property name="build.test" value="build-test" />
+
+	<path id="testclasspath">
+		<pathelement location="${build.test}" />
+		<pathelement location="${build}" />
+		<path refid="modulepath" />
+	</path>
+
+	<target name="compileTests" depends="build">
+		<mkdir dir="${build.test}" />
+		<javac srcdir="${test}" destdir="${build.test}" release="25" debug="on" encoding="UTF-8" fork="true" includeantruntime="false">
+			<classpath refid="testclasspath" />
+		</javac>
+		<copy todir="${build.test}">
+			<fileset dir="${test}" excludes="**/*.java" />
+		</copy>
+	</target>
+
+	<!-- runs all classes named *Test; -Dtest.class=Name runs only the classes named NameTest.
+	     The integration tests that need an SMT solver are skipped if z3 is not on the PATH. -->
+	<target name="test" depends="compileTests">
+		<property name="test.class" value="*" />
+		<junit fork="true" forkmode="once" printsummary="false" haltonfailure="false" failureproperty="tests.failed">
+			<classpath refid="testclasspath" />
+			<jvmarg value="-ea" />
+			<formatter type="plain" usefile="false" />
+			<batchtest>
+				<fileset dir="${test}" includes="**/${test.class}Test.java" />
+			</batchtest>
+		</junit>
+		<fail if="tests.failed" message="There are failing tests." />
+	</target>
+
+	<target name="cleanTests">
+		<delete dir="${build.test}" />
 	</target>
 
 	<target name="settings" depends="check_settings" unless="settings.exists">
